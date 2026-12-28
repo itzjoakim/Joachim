@@ -702,7 +702,6 @@ footer[id] { scroll-margin-top: 2.5rem; }
   padding: 16px 16px;
   color: var(--fg);
   background: var(--bg);
-  box-shadow: 0 1px 0 var(--line);
 }
 .top-link {
   display: inline-flex;
