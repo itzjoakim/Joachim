@@ -464,7 +464,7 @@ footer[id] { scroll-margin-top: 2.5rem; }
 /* ---------- Rows (CV-style label | content | meta) ---------- */
 .stack { display: flex; flex-direction: column; gap: 2.5rem; }
 .stack h2,
-.stack h3 { margin-bottom: 0.75rem; }
+.stack h3 { margin-bottom: 1.25rem; }
 
 /* Shorter wording on small screens (e.g. "auj." for "aujourd'hui") */
 .narrow-only { display: none; }
