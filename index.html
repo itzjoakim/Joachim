@@ -1,434 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="jo.ico" type="image/x-icon">
-    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-    <link rel="stylesheet" href="style.css">
-    <title>Joachim.</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Joachim · Designer</title>
+  <meta name="description" content="Joachim is a designer working across web development, UI/UX, graphic design and branding.">
+  <meta property="og:title" content="Joachim · Designer">
+  <meta property="og:description" content="Web development, UI/UX, graphic design and branding.">
+  <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap">
+
+  <script>
+    /* Runs before paint: theme without flash, reveal only when JS works. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) d.classList.add('reveal-all'); });
+      setTimeout(function () { if (!window.__siteReady) d.classList.add('reveal-all'); }, 2500);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    <section class="container" id="header">
-        <nav>
-            <h1>Jo<span>achim</span>.</h1>
-            <ul class="nav-bar">
-                <a href="#header">Home</a>
-                <a href="#about">About</a>
-                <a href="#feeds">Feeds</a>
-                <a href="#services">Services</a>
-                <a href="#portfolio">Portfolio</a>
-                <a href="#contact" class="contact-a">Contact me</a>
-            </ul>
-            <svg class="menu" id="openMenu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                <path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/>
-            </svg>
-        </nav>
-        <div id="sideBar">
-            <svg id="closeMenu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
-                <path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/>
-            </svg>
-            <ul class="nav-bar">
-                <a id="sectionId" href="#header">Home</a>
-                <a id="sectionId" href="#about">About</a>
-                <a id="sectionId" href="#feeds">Feeds</a>
-                <a id="sectionId" href="#services">Services</a>
-                <a id="" href="#portfolio">Portfolio</a>
-                <a id="sectionId" href="#contact" class="contact-a">Contact me</a>
-            </ul>
+  <a class="skip" href="#main">Skip to content</a>
+
+
+  <!-- Desktop: progress pill that opens into a section menu -->
+  <nav class="island" aria-label="On this page" data-island>
+    <div class="island__body">
+      <div class="island__mini" aria-hidden="true">
+        <span data-island-num>01</span>
+        <span class="island__track"><i></i></span>
+        <span data-island-pct>0</span>
+      </div>
+      <div class="island__menu">
+        <div class="island__head"><span>On this page</span><span data-island-pct2>0%</span></div>
+        <ul>
+          <li><a href="#intro" data-spy="intro"><span>Intro</span><span>01</span></a></li>
+          <li><a href="#experiments" data-spy="experiments"><span>Playground</span><span>02</span></a></li>
+          <li><a href="#work" data-spy="work"><span>Selected work</span><span>03</span></a></li>
+          <li><a href="#experience" data-spy="experience"><span>Experience</span><span>04</span></a></li>
+          <li><a href="#contact" data-spy="contact"><span>Contact</span><span>05</span></a></li>
+        </ul>
+        <div class="island__bar"><i></i></div>
+        <div class="island__foot">
+          <span>Theme</span>
+          <button class="text-btn" type="button" data-theme-toggle><span data-theme-label>Light</span></button>
         </div>
-        <div class="home">
-            <div class="header-text">
-                <h1>Hi, I'm <span>Joachim</span><br><p>Paluku From D.R.Congo</p></h1>
-                <h1 id="tempHeaderText">From D.R.Congo</h1>
-                <div>
-                    <p>
-                        <span>Web Designer.</span><br>
-                        I enjoy taking complex problems 
-                        and turning them into simple and beautiful interface designs. 
-                        I also love the logic and structure of coding and always strive to write
-                        elegant and efficient codes, whether in HTML.CSS or jQoery.
-                    </p>
-                    <div class="border"></div>
-                </div>
-                <a href="#about" class="see-more-about-me">See more about me</a>
-            </div>
-            <div class="header-img">
-                <div>
-                    <div><span></span></div>
-                    <img src="sideView.jpeg" alt="">
-                </div>
-                <div>
-                    <div><span></span></div>
-                    <img src="sideView.jpeg" alt="">
-                </div>
-                <div>
-                    <div><span></span></div>
-                    <img src="sideView.jpeg" alt="">
-                </div>
-            </div>    
-        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile: floating dock -->
+  <nav class="dock" aria-label="Site sections">
+    <div class="dock__bar" data-reveal style="--d:120ms">
+      <a class="dock__home" href="#intro" aria-label="Back to top">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#fff"/><path d="M14.6 6.6v6.9a3.4 3.4 0 0 1-6.8.4" fill="none" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </a>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <a href="#experiments" data-spy="experiments" aria-label="Playground" title="Playground">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/></svg>
+      </a>
+      <a href="#work" data-spy="work" aria-label="Selected work" title="Selected work">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+      </a>
+      <a href="#experience" data-spy="experience" aria-label="Experience" title="Experience">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3.5 12.5h17"/></svg>
+      </a>
+      <a href="#contact" data-spy="contact" aria-label="Contact" title="Contact">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+      </a>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <button type="button" data-theme-toggle aria-label="Switch theme" title="Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Intro -->
+    <section id="intro" class="hero">
+      <div class="wrap wrap--text" data-reveal data-reveal-load>
+        <h1>Joachim P.K</h1>
+        <!-- DRAFT intro: final text still to come -->
+        <p>Designer working across web, UI/UX and graphic design, drawn to visuals ever since the childhood sketchbooks. I care about the small details of an experience, the kind you only notice when they're missing, and making sure each one is there on purpose and actually works.</p>
+        <p>Lately I've been building Tremplr, an app that helps neighbourhood shops run their day to day, alongside freelance web and design work. On the side I try out small UI/UX experiments, a few of them below.</p>
+      </div>
     </section>
-    <section class="container" id="about">
-        <h1 class="sub-title">About me</h1>
-        <span class="social-media-links">
-            <a href="https://www.facebook.com/itskim7" title="Check me up on facebook">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/>
-                </svg>
-                <p>facebook</p>
-            </a>
-            <span>&middot;</span>
-            <a href="https://twitter.com/itz_joakim" title="Check me up on twitter">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                    <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-48.9 158.8c.2 2.8.2 5.7.2 8.5 0 86.7-66 186.6-186.6 186.6-37.2 0-71.7-10.8-100.7-29.4 5.3.6 10.4.8 15.8.8 30.7 0 58.9-10.4 81.4-28-28.8-.6-53-19.5-61.3-45.5 10.1 1.5 19.2 1.5 29.6-1.2-30-6.1-52.5-32.5-52.5-64.4v-.8c8.7 4.9 18.9 7.9 29.6 8.3a65.447 65.447 0 0 1-29.2-54.6c0-12.2 3.2-23.4 8.9-33.1 32.3 39.8 80.8 65.8 135.2 68.6-9.3-44.5 24-80.6 64-80.6 18.9 0 35.9 7.9 47.9 20.7 14.8-2.8 29-8.3 41.6-15.8-4.9 15.2-15.2 28-28.8 36.1 13.2-1.4 26-5.1 37.8-10.2-8.9 13.1-20.1 24.7-32.9 34z"/>
-                </svg>
-                <p>twitter</p>
-            </a>
-            <span>&middot;</span>
-            <a href="https://www.instagram.com/itz.joakim?igsh=OGQ5ZDc2ODk2ZA==" title="Check me up on instagram">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                    <path d="M224,202.66A53.34,53.34,0,1,0,277.36,256,53.38,53.38,0,0,0,224,202.66Zm124.71-41a54,54,0,0,0-30.41-30.41c-21-8.29-71-6.43-94.3-6.43s-73.25-1.93-94.31,6.43a54,54,0,0,0-30.41,30.41c-8.28,21-6.43,71.05-6.43,94.33S91,329.26,99.32,350.33a54,54,0,0,0,30.41,30.41c21,8.29,71,6.43,94.31,6.43s73.24,1.93,94.3-6.43a54,54,0,0,0,30.41-30.41c8.35-21,6.43-71.05,6.43-94.33S357.1,182.74,348.75,161.67ZM224,338a82,82,0,1,1,82-82A81.9,81.9,0,0,1,224,338Zm85.38-148.3a19.14,19.14,0,1,1,19.13-19.14A19.1,19.1,0,0,1,309.42,189.74ZM400,32H48A48,48,0,0,0,0,80V432a48,48,0,0,0,48,48H400a48,48,0,0,0,48-48V80A48,48,0,0,0,400,32ZM382.88,322c-1.29,25.63-7.14,48.34-25.85,67s-41.4,24.63-67,25.85c-26.41,1.49-105.59,1.49-132,0-25.63-1.29-48.26-7.15-67-25.85s-24.63-41.42-25.85-67c-1.49-26.42-1.49-105.61,0-132,1.29-25.63,7.07-48.34,25.85-67s41.47-24.56,67-25.78c26.41-1.49,105.59-1.49,132,0,25.63,1.29,48.33,7.15,67,25.85s24.63,41.42,25.85,67.05C384.37,216.44,384.37,295.56,382.88,322Z"/>
-                </svg>
-                <p>instagram</p>
-            </a>
-        </span>
-        <div class="abt">
-            <div>
-                <div class="img-container">
-                    <img src="upView.JPG" alt="">
-                    <img class="active" src="upView.JPG" alt="">
-                    <img src="upView.JPG" alt="">
-                </div>
-            </div>
-            <div>
-                <p>
-                    Hello! I'm a 16-year-old Congolese enthusiast with a passion for programming. 
-                    I find joy and fulfillment in the world of coding, where I can bring my creative ideas to 
-                    life and explore the endless possibilities of technology. Whether it's crafting software 
-                    solutions or diving into the intricacies of web development, programming has become my 
-                    creative outlet and a gateway to endless learning. As a young mind in the vast landscape 
-                    of technology, I am eager to contribute, innovate, and continuously grow in the dynamic 
-                    world of programming. Join me on my journey as I navigate the fascinating realm of code 
-                    and strive to make a positive impact through my developing skills.
-                </p>
-                <div class="tab-titles">
-                    <p class="tab-links active" onclick="opentab('skills')">Skills</p>
-                    <p class="tab-links"  onclick="opentab('education')">Education</p>
-                    <p class="tab-links"  onclick="opentab('experience')">Experience</p>
-                    <p class="tab-links"  onclick="opentab('awards')">Awards</p>
-                    <p class="tab-links"  onclick="opentab('acheivements')">Acheivements</p>
-                </div>
-                <div class="tab-contents active-tab" id="skills">
-                    <ul>
-                        <li><span>Front-end Development</span><br>HTML, CSS and JavaScript.</li>
-                        <hr>
-                        <li><span>Web Design</span><br>Designing websites.</li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="education">
-                    <ul>
-                        <li><span>Computer Science (IGCSE)</span><br>Cambridge IGCSE O'level Computer Science.</li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="experience">
-                    <ul>
-                        <li>No experience yet.</li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="awards">
-                    <ul>
-                        <li>No awards yet.</li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="acheivements">
-                    <ul>
-                        <li>No acheivements yet.</li>
-                    </ul>
-                </div>
-            </div>
+
+    <!-- Experiments -->
+    <section id="experiments" class="block">
+      <div class="wrap">
+        <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Playground</h2><span class="sec-head__rule" aria-hidden="true"></span><span class="sec-head__ctrl" data-strip-ctrl><button class="icon-btn" type="button" data-strip-prev aria-label="Previous experiment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn" type="button" data-strip-next aria-label="Next experiment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>
+        <div class="strip strip--square" data-strip data-stagger tabindex="0" aria-label="Experiments, scrolls sideways">
+          <!-- Add an experiment: copy a figure. Inside .demo put a looping clip,
+               e.g. <video src="images/exp-01.mp4" autoplay muted loop playsinline></video>
+               or an <img>. Both fill the square. -->
+          <figure>
+            <div class="demo demo--soon"><span>Coming soon</span></div>
+            <figcaption class="caption"><span>Experiment 01</span><span class="faint">Soon</span></figcaption>
+          </figure>
+          <figure>
+            <div class="demo demo--soon"><span>Coming soon</span></div>
+            <figcaption class="caption"><span>Experiment 02</span><span class="faint">Soon</span></figcaption>
+          </figure>
         </div>
+      </div>
     </section>
-    <section class="container" id="feeds">
-        <h1>Feeds</h1>
-        <p class="intro">Have a look of my latest contents <span>online</span>.</p>
-        <div>
-            <span><p>No feed available.</p></span>
-        </div>
+
+    <!-- Selected work -->
+    <section id="work" class="block">
+      <div class="wrap">
+      <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Selected work</h2><span class="sec-head__rule" aria-hidden="true"></span><span class="sec-head__aside">2026</span><span class="sec-head__ctrl" data-strip-ctrl><button class="icon-btn" type="button" data-strip-prev aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn" type="button" data-strip-next aria-label="Next project"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>
+
+      <div class="strip strip--wide" data-strip data-stagger tabindex="0" aria-label="Selected work, scrolls sideways">
+        <article class="card">
+          <a href="project.html?p=mukotanyi">
+            <div class="cover" style="view-transition-name:cover-mukotanyi"><img src="images/mukotanyi.webp" alt="Mukotanyi website homepage" loading="lazy" decoding="async"></div>
+            <div class="card__name">Mukotanyi <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta">Website · 2026</span></div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="project.html?p=busy-bees">
+            <div class="cover" style="view-transition-name:cover-busy-bees"><img src="images/busy-bees.webp" alt="Busy Bees Foundation School website homepage" loading="lazy" decoding="async"></div>
+            <div class="card__name">Busy Bees Foundation School <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta">Website · 2026</span></div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="project.html?p=bbf">
+            <div class="cover" style="view-transition-name:cover-bbf"><img src="images/bbf.webp" alt="Busy Bees Foundation website homepage" loading="lazy" decoding="async"></div>
+            <div class="card__name">Busy Bees Foundation <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta">Website · 2026</span></div>
+          </a>
+        </article>
+      </div>
+
+      </div>
     </section>
-    <section class="container" id="services">
-        <h1>Services</h1>
-        <p class="intro">Take a look of services that I offer. I'm <span>capable</span> to <span>serve</span> you with <span>this</span>.</p>
-        <div class="services-list">
-            <div class="service">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
-                    <path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/>
-                </svg>
-                <h1>Web Design</h1>
-                <div class="service-body">
-                    <span>
-                        Web design refers to the process of creating and planning the visual 
-                        aesthetics and user experience of a website. It encompasses a combination 
-                        of artistic and technical skills to design and structure the layout, color 
-                        scheme, typography, and overall appearance of a website.
-                        Effective web design not only focuses on creating an aesthetically pleasing 
-                        and visually engaging interface but also prioritizes user accessibility and 
-                        functionality. It involves understanding user behavior, employing responsive 
-                        design principles for compatibility across various devices, and optimizing 
-                        for performance.
-                        <br>
-                        Web designers as I use a variety of tools, including graphic 
-                        design software and coding languages such as HTML and CSS, to bring their 
-                        creative concepts to life on the internet. Ultimately, web design plays 
-                        a crucial role in shaping how users interact with and perceive a website, 
-                        contributing to a positive and seamless online experience.
-                    </span>
-                </div>
-                <div class="buttons">
-                    <a href="#contact">Hire me</a>
-                </div>
-            </div>
-            <div class="service">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <path d="M96 0C60.7 0 32 28.7 32 64V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H96zM208 288h64c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16H144c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM512 80c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V80zM496 192c-8.8 0-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm16 144c0-8.8-7.2-16-16-16s-16 7.2-16 16v64c0 8.8 7.2 16 16 16s16-7.2 16-16V336z"/>
-                </svg>
-                <h1>Portfolio</h1>
-                <div class="service-body">
-                    <span>
-                        A professional portfolio is a curated collection of an individual's work, 
-                        accomplishments, and credentials, presenting a comprehensive overview of 
-                        their skills and expertise. It typically includes a resume or curriculum 
-                        vitae, showcasing educational background, work experience, and qualifications. 
-                        Work samples, projects, and testimonials are integral components, providing 
-                        tangible evidence of the individual's capabilities. This dynamic tool serves 
-                        as a visual representation of professional growth, offering a holistic 
-                        perspective for potential employers or clients.
-                        <br><br>
-                        In essence, a professional portfolio is a strategic compilation, demonstrating 
-                        the breadth and depth of an individual's abilities. It goes beyond a 
-                        traditional resume by providing concrete examples of past work, fostering 
-                        credibility and aiding in career advancement or project opportunities.
-                    </span>
-                </div>
-                <div class="buttons">
-                    <a href="#contact">Hire me</a>
-                </div>
-            </div>
+
+    <!-- Experience -->
+    <section id="experience" class="block" style="padding-bottom:2.5rem">
+      <div class="wrap wrap--text">
+        <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Experience</h2></div>
+        <div class="stack">
+        <div data-reveal>
+          <h3>Work</h3>
+          <div class="rows">
+            <div class="row"><span>Tremplr</span><span>Founder</span><span>2026 – now</span></div>
+            <div class="row"><span>Freelance</span><span>Web development, UI/UX, graphic design</span><span>2024 – now</span></div>
+          </div>
         </div>
+
+        <div data-reveal>
+          <h3>Services</h3>
+          <div class="rows">
+            <div class="row"><span>Web</span><span>Web development</span><span></span></div>
+            <div class="row"><span>UI/UX</span><span>Interface design for apps and websites</span><span></span></div>
+            <div class="row"><span>Graphic</span><span>Graphic design</span><span></span></div>
+            <div class="row"><span>Brand</span><span>Branding</span><span></span></div>
+          </div>
+        </div>
+        </div>
+      </div>
     </section>
-    <section class="container" id="portfolio">
-        <h1>Portfolio</h1>
-        <p class="intro">Check out what I have done so far. Here are my <span>projects</span>.</p>
-        <div class="folio">
-            <div class="img-folio">
-                <img src="portfolioImg.jpg" alt="">
-            </div>
-            <div class="abt-folio-cont">
-                <div class="abt-folio">
-                    <h1>Joachim.</h1>
-                    <div class="txt-folio">
-                        <p>
-                            Here, you can explore a collection of my services, projects, skills, experiences, 
-                            education, and achievements. As you navigate through my portfolio, you'll gain insights 
-                            into the diverse range of projects I've undertaken and the skills I've honed over the years. 
-                            Whether you're seeking a skilled professional for a project or considering a collaborative 
-                            opportunity, you'll find detailed information about my background and capabilities.
-                        </p>
-                    </div>
-                    <div class="buttons">
-                        <a href="index.html">Visite website</a>
-                        <a href="#contact">Get in touch</a>
-                    </div>
-                </div>
-            </div>
+  </main>
+
+  <!-- Contact -->
+  <footer id="contact" class="footer">
+    <div class="wrap wrap--text">
+      <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Contact</h2></div>
+      <div data-reveal>
+        <div class="rows">
+          <div class="row"><span>Email</span><span><a class="link link--quiet break" href="mailto:designbyjoachim@gmail.com">designbyjoachim@gmail.com</a></span><span><button class="text-btn" type="button" data-copy="designbyjoachim@gmail.com" aria-label="Copy email address"><span aria-live="polite">Copy</span></button></span></div>
+          <div class="row"><span>Instagram</span><span><a class="link link--quiet" href="https://www.instagram.com/designbyjoachim/" target="_blank" rel="noopener">@designbyjoachim</a></span><span></span></div>
+          <div class="row"><span>X</span><span><a class="link link--quiet" href="https://x.com/designbyjoachim" target="_blank" rel="noopener">@designbyjoachim</a></span><span></span></div>
+          <div class="row"><span>Threads</span><span><a class="link link--quiet" href="https://www.threads.net/@designbyjoachim" target="_blank" rel="noopener">@designbyjoachim</a></span><span></span></div>
         </div>
-        <div class="folio reflexion">
-            <div class="abt-folio-cont">
-                <div class="abt-folio">
-                    <h1>Joachim.</h1>
-                    <p>
-                        Here, you can explore a collection of my services, projects, skills, experiences, 
-                        education, and achievements. As you navigate through my portfolio, you'll gain insights 
-                        into the diverse range of projects I've undertaken and the skills I've honed over the years. 
-                        Whether you're seeking a skilled professional for a project or considering a collaborative 
-                        opportunity, you'll find detailed information about my background and capabilities.
-                    </p>
-                    <div class="buttons">
-                        <a href="index.html">View website</a>
-                        <a href="#contact">Get in touch</a>
-                    </div>
-                </div>
-            </div>
-            <div class="img-folio">
-                <img src="portfolioImg.jpg" alt="">
-            </div>
-        </div>
-    </section>
-    <section class="slider">
-        <div class="slides">
-            <div class="slide">P</div>
-            <div class="slide">O</div>
-            <div class="slide">R</div>
-            <div class="slide">T</div>
-            <div class="slide">F</div>
-            <div class="slide">O</div>
-            <div class="slide">L</div>
-            <div class="slide">I</div>
-            <div class="slide">O</div>
-            <div class="slide">&middot;</div>
+      </div>
 
-            <div class="slide">P</div>
-            <div class="slide">O</div>
-            <div class="slide">R</div>
-            <div class="slide">T</div>
-            <div class="slide">F</div>
-            <div class="slide">O</div>
-            <div class="slide">L</div>
-            <div class="slide">I</div>
-            <div class="slide">O</div>
-            <div class="slide">&middot;</div>
-        </div>    
-    </section>
-    <section class="container" id="contact">
-        <h1>Contact me</h1>
-        <p class="intro">Reach out to me here. Get in <span>touch</span></p>
-        <div class="mail-box">
-            <form id="emailForm">
-                <input type="text" name="Name" id="contactName" placeholder="Your Name" required>
-                <input type="email" name="Email" id="contactEmail" placeholder="Your Email" required>
-                <textarea name="Message" rows="7" id="contactMessage" placeholder="Your Message"></textarea>
-                <span class="sentmsg" id="sentSuccessful">Email Sent successfully</span>
-                <span class="sentmsg" id="sentError">Error sending email. Please try again.</span>    
-                <button type="submit" class="submit-btn"><p id="sbmt">Submit</p><p id="sbmtLoad">Sennding...</p></button>
-            </form>
-        </div>
-    </section>
-    <footer>
-        <div>
-            <h2>Joachim.</h2>
-            <a href="https://www.joachimpaluk@gmail.com" class="email-address">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
-                </svg>
-                joachimpaluk@gmail.com
-            </a>
-        </div>
-        <hr>
-        <div class="cprght">
-            <div class="sm-links">
-                <a href="https://www.facebook.com/itskim7" title="Check me up on facebook">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                        <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/>
-                    </svg>
-                </a>
-                <a href="https://twitter.com/itz_joakim" title="Check me up on twitter">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                        <path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-48.9 158.8c.2 2.8.2 5.7.2 8.5 0 86.7-66 186.6-186.6 186.6-37.2 0-71.7-10.8-100.7-29.4 5.3.6 10.4.8 15.8.8 30.7 0 58.9-10.4 81.4-28-28.8-.6-53-19.5-61.3-45.5 10.1 1.5 19.2 1.5 29.6-1.2-30-6.1-52.5-32.5-52.5-64.4v-.8c8.7 4.9 18.9 7.9 29.6 8.3a65.447 65.447 0 0 1-29.2-54.6c0-12.2 3.2-23.4 8.9-33.1 32.3 39.8 80.8 65.8 135.2 68.6-9.3-44.5 24-80.6 64-80.6 18.9 0 35.9 7.9 47.9 20.7 14.8-2.8 29-8.3 41.6-15.8-4.9 15.2-15.2 28-28.8 36.1 13.2-1.4 26-5.1 37.8-10.2-8.9 13.1-20.1 24.7-32.9 34z"/>
-                    </svg>
-                </a>
-                <a href="https://www.instagram.com/itz.joakim?igsh=OGQ5ZDc2ODk2ZA==" title="Check me up on instagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                        <path d="M224,202.66A53.34,53.34,0,1,0,277.36,256,53.38,53.38,0,0,0,224,202.66Zm124.71-41a54,54,0,0,0-30.41-30.41c-21-8.29-71-6.43-94.3-6.43s-73.25-1.93-94.31,6.43a54,54,0,0,0-30.41,30.41c-8.28,21-6.43,71.05-6.43,94.33S91,329.26,99.32,350.33a54,54,0,0,0,30.41,30.41c21,8.29,71,6.43,94.31,6.43s73.24,1.93,94.3-6.43a54,54,0,0,0,30.41-30.41c8.35-21,6.43-71.05,6.43-94.33S357.1,182.74,348.75,161.67ZM224,338a82,82,0,1,1,82-82A81.9,81.9,0,0,1,224,338Zm85.38-148.3a19.14,19.14,0,1,1,19.13-19.14A19.1,19.1,0,0,1,309.42,189.74ZM400,32H48A48,48,0,0,0,0,80V432a48,48,0,0,0,48,48H400a48,48,0,0,0,48-48V80A48,48,0,0,0,400,32ZM382.88,322c-1.29,25.63-7.14,48.34-25.85,67s-41.4,24.63-67,25.85c-26.41,1.49-105.59,1.49-132,0-25.63-1.29-48.26-7.15-67-25.85s-24.63-41.42-25.85-67c-1.49-26.42-1.49-105.61,0-132,1.29-25.63,7.07-48.34,25.85-67s41.47-24.56,67-25.78c26.41-1.49,105.59-1.49,132,0,25.63,1.29,48.33,7.15,67,25.85s24.63,41.42,25.85,67.05C384.37,216.44,384.37,295.56,382.88,322Z"/>
-                    </svg>
-                </a>    
-            </div>
-            <p class="copyright">copyright © <span>Joachim P.K</span> | 2024. All rights reserved</p>
-        </div>
-    </footer>
-
-
-
-
-    <script>
-
-        var openMenu = document.querySelector('#openMenu');
-        var closeMenu = document.querySelector('#closeMenu');
-        var sideBar = document.querySelector('#sideBar');
-        var sectionIds = document.querySelectorAll('#sectionId');
-
-        openMenu.onclick = () => {
-            sideBar.style.right = 0;
-        }
-
-        closeMenu.onclick = () => {
-            sideBar.style.right = '-202px';
-        }
-
-        sectionIds.forEach(sectionId = () => {
-            sectionId.onclick = () =>{
-                sideBar.style.right = 0;
-            }
-        })
-
-
-    </script>
-    <script>
-        var tablinks = document.getElementsByClassName("tab-links");
-        var tabcontents = document.getElementsByClassName("tab-contents");
-
-        function opentab(tabname){
-            for(tablink of tablinks){
-                tablink.classList.remove("active");
-            }
-            for(tabcontent of tabcontents){
-                tabcontent.classList.remove("active-tab");
-            }
-            event.currentTarget.classList.add("active"); 
-            document.getElementById(tabname).classList.add("active-tab");
-        }
-    </script>
-    <script>
-        document.getElementById('emailForm').addEventListener('submit', function (event) {
-            event.preventDefault();
-        
-            emailjs.init("apEvgzkP1kURsx3yH");
-        
-            var templateParams = {
-                contactName: document.getElementById('contactName').value,
-                contactEmail: document.getElementById('contactEmail').value,
-                contactMessage: document.getElementById('contactMessage').value
-            };
-        
-            var serviceID = "service_439o18m";
-            var templateID = "template_fgqibjh";
-            var nameInput = document.getElementById("contactName");
-            var emailInput = document.getElementById("contactEmail");
-            var messageTextarea = document.getElementById("contactMessage");
-            var sbmt = document.getElementById("sbmt");
-            var sbmtLoad = document.getElementById("sbmtLoad");   
-            
-            
-
-            sbmt.style.display = 'none';
-            sbmtLoad.style.display = 'block';
-
-
-        
-            emailjs.send(serviceID, templateID, templateParams)
-                .then(function(response) {
-                    document.getElementById("sentSuccessful").style.display = "block";
-                    nameInput.value = "";
-                    emailInput.value = "";
-                    messageTextarea.value = "";
-                    sbmt.style.display = 'block';
-                    sbmtLoad.style.display = 'none';
-                }, function(error) {
-                    document.getElementById("sentError").style.display = "block";
-                    sbmt.style.display = 'block';
-                    sbmtLoad.style.display = 'none';
-                });
-
-                setTimeout(function(response) {
-                    document.getElementById("sentSuccessful").style.display = "none";
-                }, 5000);
-
-                setTimeout(function(error) {
-                    document.getElementById("sentError").style.display = "none";
-                }, 5000);
-
-                
-
-        });
-    </script>
+      <div class="rows footer__base">
+        <div class="row"><span>© <span data-year>2026</span></span><span>Designbyjoachim</span><span><button class="text-btn" type="button" data-theme-toggle><span data-theme-label>Light</span></button></span></div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
