@@ -12,8 +12,9 @@
   const tr = (k, fallback) => (window.I18N ? window.I18N.t(k) : fallback);
 
   /* ---------------- Theme ---------------- */
-  const darkMQ = matchMedia('(prefers-color-scheme: dark)');
-  const currentTheme = () => root.dataset.theme || (darkMQ.matches ? 'dark' : 'light');
+  // Light by default, whatever the system uses; dark only when picked.
+  const currentTheme = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function syncTheme() {
     const t = currentTheme();
@@ -22,12 +23,13 @@
       const label = btn.querySelector('[data-theme-label]');
       if (label) label.textContent = t === 'dark' ? tr('dark', 'Dark') : tr('light', 'Light');
     });
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#0a0a0a' : '#f6f6f6');
     document.dispatchEvent(new CustomEvent('themechange'));
   }
 
   function setTheme(t) {
     root.dataset.theme = t;
-    // Only for this visit: next time the site follows the system again.
+    // Only for this visit: the next visit starts in light again.
     try { sessionStorage.setItem('theme', t); } catch (e) { /* private mode */ }
     syncTheme();
   }
@@ -38,12 +40,6 @@
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
     if (document.startViewTransition && !reduce()) document.startViewTransition(() => setTheme(next));
     else setTheme(next);
-  });
-  // The system switched (e.g. sunset): follow it, dropping any manual choice.
-  darkMQ.addEventListener('change', () => {
-    delete root.dataset.theme;
-    try { sessionStorage.removeItem('theme'); } catch (e) { /* private mode */ }
-    syncTheme();
   });
   syncTheme();
 
