@@ -7,31 +7,48 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const arrow = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
+  const L = window.I18N || { lang: 'en', t: (k) => k };
+  const t = L.t;
+  // Swap in this project's translated copy, if there is one.
+  const localise = (p) => {
+    const tr = (p.i18n && p.i18n[L.lang]) || {};
+    const items = tr.items;
+    return Object.assign({}, p, {
+      role: tr.role || p.role,
+      summary: tr.summary || p.summary,
+      period: String(p.period).replace('now', t('now')),
+      sections: (p.sections || []).map((sec, i) => ({
+        title: i === 0 ? t('whatIDid') : sec.title,
+        items: i === 0 && items ? items : sec.items
+      }))
+    });
+  };
+
   const mount = document.getElementById('project');
   const list = window.PROJECTS || [];
   const slug = new URLSearchParams(location.search).get('p');
   const index = list.findIndex((p) => p.slug === slug);
 
   if (index === -1) {
-    document.title = 'Project not found · Joachim';
+    document.title = t('notFound') + ' · Joachim';
     mount.innerHTML =
       '<section class="p-head"><div class="wrap-2" data-reveal data-reveal-load>' +
-      '<span class="p-meta">404</span><h1>Project not found</h1>' +
-      '<p class="p-summary">That project doesn\'t exist, or it moved.</p>' +
-      '<div class="p-actions"><a class="pill-btn" href="index.html#work">See all work</a></div>' +
+      '<span class="p-meta">404</span><h1>' + esc(t('notFound')) + '</h1>' +
+      '<p class="p-summary">' + esc(t('notFoundText')) + '</p>' +
+      '<div class="p-actions"><a class="pill-btn" href="index.html#work">' + esc(t('seeAll')) + '</a></div>' +
       '</div></section>';
     return;
   }
 
-  const p = list[index];
-  const next = list[(index + 1) % list.length];
+  const p = localise(list[index]);
+  const next = localise(list[(index + 1) % list.length]);
   document.title = p.name + ' · Joachim';
 
   const visit = document.querySelector('[data-visit]');
   if (visit && p.url) { visit.href = p.url; visit.hidden = false; }
 
   const cover = p.image
-    ? '<div class="cover"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + ' preview"></div>'
+    ? '<div class="cover"><img src="' + esc(p.image) + '" alt="' + esc(t('homepageOf') + ' ' + p.name) + '"></div>'
     : '<div class="cover cover--' + esc(p.cover) + '" role="img" aria-label="' + esc(p.name) + ' cover">' + window.coverArt(p.cover) + '</div>';
 
   const sections = (p.sections || []).map((s) =>
@@ -47,13 +64,13 @@
       '<h1>' + esc(p.name) + '</h1>' +
       '<p class="p-summary">' + esc(p.summary) + '</p>' +
       (p.stack && p.stack.length ? '<p class="p-stack">' + p.stack.map(esc).join(' · ') + '</p>' : '') +
-      (p.url ? '<div class="p-actions"><a class="pill-btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">Visit site ' + arrow + '</a></div>' : '') +
+      (p.url ? '<div class="p-actions"><a class="pill-btn" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t('visitSite')) + ' ' + arrow + '</a></div>' : '') +
     '</div></section>' +
     '<section class="p-cover"><div class="wrap-2">' + cover + '</div></section>' +
     '<div class="p-sections">' + sections + '</div>' +
     '<section class="next"><a href="project.html?p=' + esc(next.slug) + '">' +
       '<div class="wrap-2 next__inner">' +
-        '<div><span class="p-meta">Next project</span><h2>' + esc(next.name) + '</h2></div>' +
+        '<div><span class="p-meta">' + esc(t('nextProject')) + '</span><h2>' + esc(next.name) + '</h2></div>' +
         '<span class="faint">' + esc(next.role) + '</span>' +
       '</div>' +
     '</a></section>';

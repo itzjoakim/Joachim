@@ -9,6 +9,8 @@
   const reduce = () => reduceMQ.matches;
   window.__siteReady = true;
 
+  const tr = (k, fallback) => (window.I18N ? window.I18N.t(k) : fallback);
+
   /* ---------------- Theme ---------------- */
   const darkMQ = matchMedia('(prefers-color-scheme: dark)');
   const currentTheme = () => root.dataset.theme || (darkMQ.matches ? 'dark' : 'light');
@@ -16,16 +18,17 @@
   function syncTheme() {
     const t = currentTheme();
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('aria-label', t === 'dark' ? tr('toLight', 'Switch to light theme') : tr('toDark', 'Switch to dark theme'));
       const label = btn.querySelector('[data-theme-label]');
-      if (label) label.textContent = t === 'dark' ? 'Dark' : 'Light';
+      if (label) label.textContent = t === 'dark' ? tr('dark', 'Dark') : tr('light', 'Light');
     });
     document.dispatchEvent(new CustomEvent('themechange'));
   }
 
   function setTheme(t) {
     root.dataset.theme = t;
-    try { localStorage.setItem('theme', t); } catch (e) { /* private mode */ }
+    // Only for this visit: next time the site follows the system again.
+    try { sessionStorage.setItem('theme', t); } catch (e) { /* private mode */ }
     syncTheme();
   }
 
@@ -36,7 +39,12 @@
     if (document.startViewTransition && !reduce()) document.startViewTransition(() => setTheme(next));
     else setTheme(next);
   });
-  darkMQ.addEventListener('change', syncTheme);
+  // The system switched (e.g. sunset): follow it, dropping any manual choice.
+  darkMQ.addEventListener('change', () => {
+    delete root.dataset.theme;
+    try { sessionStorage.removeItem('theme'); } catch (e) { /* private mode */ }
+    syncTheme();
+  });
   syncTheme();
 
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -67,9 +75,9 @@
 
   /* ---------------- Scroll progress, scroll-spy, island ---------------- */
   const island = document.querySelector('[data-island]');
-  const spyLinks = [...document.querySelectorAll('[data-spy]')];
+  const spyLinks = [...document.querySelectorAll('[data-spy]')].filter((a) => !a.closest('[hidden]'));
   const sectionIds = [...new Set(spyLinks.map((a) => a.dataset.spy))];
-  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter((el) => el && !el.hidden);
   const numEl = document.querySelector('[data-island-num]');
   const pctEl = document.querySelector('[data-island-pct]');
   const pct2El = document.querySelector('[data-island-pct2]');
@@ -197,10 +205,10 @@
     let t = null;
     btn.addEventListener('click', async () => {
       try { await copyText(btn.dataset.copy); }
-      catch (e) { label.textContent = 'Press Ctrl+C'; return; }
-      label.textContent = 'Copied';
+      catch (e) { label.textContent = tr('pressCtrlC', 'Press Ctrl+C'); return; }
+      label.textContent = tr('copied', 'Copied');
       clearTimeout(t);
-      t = setTimeout(() => { label.textContent = 'Copy'; }, 1600);
+      t = setTimeout(() => { label.textContent = tr('copy', 'Copy'); }, 1600);
     });
   });
 })();

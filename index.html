@@ -20,20 +20,21 @@
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
-      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
+      try { localStorage.removeItem('theme'); var t = sessionStorage.getItem('theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
       addEventListener('pagereveal', function (e) { if (e.viewTransition) d.classList.add('reveal-all'); });
       setTimeout(function () { if (!window.__siteReady) d.classList.add('reveal-all'); }, 2500);
     })();
   </script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body data-page="home">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 
   <!-- Desktop: progress pill that opens into a section menu -->
-  <nav class="island" aria-label="On this page" data-island>
+  <nav class="island" aria-label="On this page" data-i18n-aria="onPage" data-island>
     <div class="island__body">
       <div class="island__mini" aria-hidden="true">
         <span data-island-num>01</span>
@@ -41,17 +42,17 @@
         <span data-island-pct>0</span>
       </div>
       <div class="island__menu">
-        <div class="island__head"><span>On this page</span><span data-island-pct2>0%</span></div>
+        <div class="island__head"><span data-i18n="onPage">On this page</span><span data-island-pct2>0%</span></div>
         <ul>
-          <li><a href="#intro" data-spy="intro"><span>Intro</span><span>01</span></a></li>
-          <li><a href="#experiments" data-spy="experiments"><span>Playground</span><span>02</span></a></li>
-          <li><a href="#work" data-spy="work"><span>Selected work</span><span>03</span></a></li>
-          <li><a href="#experience" data-spy="experience"><span>Experience</span><span>04</span></a></li>
-          <li><a href="#contact" data-spy="contact"><span>Contact</span><span>05</span></a></li>
+          <li><a href="#intro" data-spy="intro"><span data-i18n="intro">Intro</span><span>01</span></a></li>
+          <li hidden><a href="#experiments" data-spy="experiments"><span data-i18n="playground">Playground</span><span>02</span></a></li>
+          <li><a href="#work" data-spy="work"><span data-i18n="work">Selected work</span><span>02</span></a></li>
+          <li><a href="#experience" data-spy="experience"><span data-i18n="experience">Experience</span><span>03</span></a></li>
+          <li><a href="#contact" data-spy="contact"><span data-i18n="contact">Contact</span><span>04</span></a></li>
         </ul>
         <div class="island__bar"><i></i></div>
         <div class="island__foot">
-          <span>Theme</span>
+          <span data-i18n="theme">Theme</span>
           <button class="text-btn" type="button" data-theme-toggle><span data-theme-label>Light</span></button>
         </div>
       </div>
@@ -59,26 +60,26 @@
   </nav>
 
   <!-- Mobile: floating dock -->
-  <nav class="dock" aria-label="Site sections">
+  <nav class="dock" aria-label="Site sections" data-i18n-aria="siteSections">
     <div class="dock__bar" data-reveal style="--d:120ms">
-      <a class="dock__home" href="#intro" aria-label="Back to top">
+      <a class="dock__home" href="#intro" aria-label="Back to top" data-i18n-aria="backToTop">
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="#fff"/><path d="M14.6 6.6v6.9a3.4 3.4 0 0 1-6.8.4" fill="none" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round"/></svg>
       </a>
       <span class="dock__sep" aria-hidden="true"></span>
-      <a href="#experiments" data-spy="experiments" aria-label="Playground" title="Playground">
+      <a href="#experiments" data-spy="experiments" aria-label="Playground" title="Playground" data-i18n-aria="playground" data-i18n-title="playground" hidden>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4"/></svg>
       </a>
-      <a href="#work" data-spy="work" aria-label="Selected work" title="Selected work">
+      <a href="#work" data-spy="work" aria-label="Selected work" title="Selected work" data-i18n-aria="work" data-i18n-title="work">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
       </a>
-      <a href="#experience" data-spy="experience" aria-label="Experience" title="Experience">
+      <a href="#experience" data-spy="experience" aria-label="Experience" title="Experience" data-i18n-aria="experience" data-i18n-title="experience">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3.5 12.5h17"/></svg>
       </a>
-      <a href="#contact" data-spy="contact" aria-label="Contact" title="Contact">
+      <a href="#contact" data-spy="contact" aria-label="Contact" title="Contact" data-i18n-aria="contact" data-i18n-title="contact">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
       </a>
       <span class="dock__sep" aria-hidden="true"></span>
-      <button type="button" data-theme-toggle aria-label="Switch theme" title="Theme">
+      <button type="button" data-theme-toggle aria-label="Switch theme" title="Theme" data-i18n-title="theme">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
       </button>
     </div>
@@ -90,26 +91,28 @@
       <div class="wrap wrap--text" data-reveal data-reveal-load>
         <h1>Joachim P.K</h1>
         <!-- DRAFT intro: final text still to come -->
-        <p>Designer working across web, UI/UX and graphic design, drawn to visuals ever since the childhood sketchbooks. I care about the small details of an experience, the kind you only notice when they're missing, and making sure each one is there on purpose and actually works.</p>
-        <p>Lately I've been building Tremplr, an app that helps neighbourhood shops run their day to day, alongside freelance web and design work. On the side I try out small UI/UX experiments, a few of them below.</p>
+        <p data-i18n="heroP1">Designer working across web, UI/UX and graphic design, drawn to visuals ever since the childhood sketchbooks. I care about the small details of an experience, the kind you only notice when they're missing, and making sure each one is there on purpose and actually works.</p>
+        <p data-i18n="heroP2">Lately I've been building Tremplr, an app that helps neighbourhood shops run their day to day, alongside freelance web and design work.</p>
+        <!-- Add back with the Playground: On the side I try out small UI/UX experiments, a few of them below. -->
       </div>
     </section>
 
     <!-- Experiments -->
-    <section id="experiments" class="block">
+    <!-- Playground: hidden for now, remove "hidden" to show it again (also on its menu and dock links) -->
+    <section id="experiments" class="block" hidden>
       <div class="wrap">
-        <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Playground</h2><span class="sec-head__rule" aria-hidden="true"></span><span class="sec-head__ctrl" data-strip-ctrl><button class="icon-btn" type="button" data-strip-prev aria-label="Previous experiment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn" type="button" data-strip-next aria-label="Next experiment"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>
-        <div class="strip strip--square" data-strip data-stagger tabindex="0" aria-label="Experiments, scrolls sideways">
+        <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2 data-i18n="playground">Playground</h2><span class="sec-head__rule" aria-hidden="true"></span><span class="sec-head__ctrl" data-strip-ctrl><button class="icon-btn" type="button" data-strip-prev aria-label="Previous experiment" data-i18n-aria="prevExp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn" type="button" data-strip-next aria-label="Next experiment" data-i18n-aria="nextExp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>
+        <div class="strip strip--square" data-strip data-stagger tabindex="0" aria-label="Experiments, scrolls sideways" data-i18n-aria="expStrip">
           <!-- Add an experiment: copy a figure. Inside .demo put a looping clip,
                e.g. <video src="images/exp-01.mp4" autoplay muted loop playsinline></video>
                or an <img>. Both fill the square. -->
           <figure>
-            <div class="demo demo--soon"><span>Coming soon</span></div>
-            <figcaption class="caption"><span>Experiment 01</span><span class="faint">Soon</span></figcaption>
+            <div class="demo demo--soon"><span data-i18n="comingSoon">Coming soon</span></div>
+            <figcaption class="caption"><span><span data-i18n="experiment">Experiment</span> 01</span><span class="faint" data-i18n="soon">Soon</span></figcaption>
           </figure>
           <figure>
-            <div class="demo demo--soon"><span>Coming soon</span></div>
-            <figcaption class="caption"><span>Experiment 02</span><span class="faint">Soon</span></figcaption>
+            <div class="demo demo--soon"><span data-i18n="comingSoon">Coming soon</span></div>
+            <figcaption class="caption"><span><span data-i18n="experiment">Experiment</span> 02</span><span class="faint" data-i18n="soon">Soon</span></figcaption>
           </figure>
         </div>
       </div>
@@ -118,25 +121,25 @@
     <!-- Selected work -->
     <section id="work" class="block">
       <div class="wrap">
-      <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Selected work</h2><span class="sec-head__rule" aria-hidden="true"></span><span class="sec-head__aside">2026</span><span class="sec-head__ctrl" data-strip-ctrl><button class="icon-btn" type="button" data-strip-prev aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn" type="button" data-strip-next aria-label="Next project"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>
+      <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2 data-i18n="work">Selected work</h2><span class="sec-head__rule" aria-hidden="true"></span><span class="sec-head__aside">2026</span><span class="sec-head__ctrl" data-strip-ctrl><button class="icon-btn" type="button" data-strip-prev aria-label="Previous project" data-i18n-aria="prevProject"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn" type="button" data-strip-next aria-label="Next project" data-i18n-aria="nextProject"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span></div>
 
-      <div class="strip strip--wide" data-strip data-stagger tabindex="0" aria-label="Selected work, scrolls sideways">
+      <div class="strip strip--wide" data-strip data-stagger tabindex="0" aria-label="Selected work, scrolls sideways" data-i18n-aria="workStrip">
         <article class="card">
           <a href="project.html?p=mukotanyi">
-            <div class="cover" style="view-transition-name:cover-mukotanyi"><img src="images/mukotanyi.webp" alt="Mukotanyi website homepage" loading="lazy" decoding="async"></div>
-            <div class="card__name">Mukotanyi <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta">Website · 2026</span></div>
+            <div class="cover" style="view-transition-name:cover-mukotanyi"><img src="images/mukotanyi.webp" alt="Mukotanyi website homepage" data-i18n-alt="homepageOf" data-name="Mukotanyi" loading="lazy" decoding="async"></div>
+            <div class="card__name">Mukotanyi <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta"><span data-i18n="website">Website</span> · 2026</span></div>
           </a>
         </article>
         <article class="card">
           <a href="project.html?p=busy-bees">
-            <div class="cover" style="view-transition-name:cover-busy-bees"><img src="images/busy-bees.webp" alt="Busy Bees Foundation School website homepage" loading="lazy" decoding="async"></div>
-            <div class="card__name">Busy Bees Foundation School <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta">Website · 2026</span></div>
+            <div class="cover" style="view-transition-name:cover-busy-bees"><img src="images/busy-bees.webp" alt="Busy Bees Foundation School website homepage" data-i18n-alt="homepageOf" data-name="Busy Bees Foundation School" loading="lazy" decoding="async"></div>
+            <div class="card__name">Busy Bees Foundation School <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta"><span data-i18n="website">Website</span> · 2026</span></div>
           </a>
         </article>
         <article class="card">
           <a href="project.html?p=bbf">
-            <div class="cover" style="view-transition-name:cover-bbf"><img src="images/bbf.webp" alt="Busy Bees Foundation website homepage" loading="lazy" decoding="async"></div>
-            <div class="card__name">Busy Bees Foundation <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta">Website · 2026</span></div>
+            <div class="cover" style="view-transition-name:cover-bbf"><img src="images/bbf.webp" alt="Busy Bees Foundation website homepage" data-i18n-alt="homepageOf" data-name="Busy Bees Foundation" loading="lazy" decoding="async"></div>
+            <div class="card__name">Busy Bees Foundation <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="card__meta"><span data-i18n="website">Website</span> · 2026</span></div>
           </a>
         </article>
       </div>
@@ -147,23 +150,23 @@
     <!-- Experience -->
     <section id="experience" class="block" style="padding-bottom:2.5rem">
       <div class="wrap wrap--text">
-        <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Experience</h2></div>
+        <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2 data-i18n="experience">Experience</h2></div>
         <div class="stack">
         <div data-reveal>
-          <h3>Work</h3>
+          <h3 data-i18n="workH">Work</h3>
           <div class="rows">
-            <div class="row"><span>Tremplr</span><span>Founder</span><span>2026 – now</span></div>
-            <div class="row"><span>Freelance</span><span>Web development, UI/UX, graphic design</span><span>2024 – now</span></div>
+            <div class="row"><span>Tremplr</span><span data-i18n="founder">Founder</span><span>2026 – <span data-i18n="now">now</span></span></div>
+            <div class="row"><span data-i18n="freelance">Freelance</span><span data-i18n="freelanceDesc">Web development, UI/UX, graphic design</span><span>2024 – <span data-i18n="now">now</span></span></div>
           </div>
         </div>
 
         <div data-reveal>
-          <h3>Services</h3>
+          <h3 data-i18n="services">Services</h3>
           <div class="rows">
-            <div class="row"><span>Web</span><span>Web development</span><span></span></div>
-            <div class="row"><span>UI/UX</span><span>Interface design for apps and websites</span><span></span></div>
-            <div class="row"><span>Graphic</span><span>Graphic design</span><span></span></div>
-            <div class="row"><span>Brand</span><span>Branding</span><span></span></div>
+            <div class="row"><span data-i18n="svcWeb">Web</span><span data-i18n="svcWebDesc">Web development</span><span></span></div>
+            <div class="row"><span data-i18n="svcUi">UI/UX</span><span data-i18n="svcUiDesc">Interface design for apps and websites</span><span></span></div>
+            <div class="row"><span data-i18n="svcGraphic">Graphic</span><span data-i18n="svcGraphicDesc">Graphic design</span><span></span></div>
+            <div class="row"><span data-i18n="svcBrand">Brand</span><span data-i18n="svcBrandDesc">Branding</span><span></span></div>
           </div>
         </div>
         </div>
@@ -174,10 +177,10 @@
   <!-- Contact -->
   <footer id="contact" class="footer">
     <div class="wrap wrap--text">
-      <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2>Contact</h2></div>
+      <div class="sec-head" data-reveal style="--y:10px;--blur:6px"><h2 data-i18n="contact">Contact</h2></div>
       <div data-reveal>
         <div class="rows">
-          <div class="row"><span>Email</span><span><a class="link link--quiet break" href="mailto:designbyjoachim@gmail.com">designbyjoachim@gmail.com</a></span><span><button class="text-btn" type="button" data-copy="designbyjoachim@gmail.com" aria-label="Copy email address"><span aria-live="polite">Copy</span></button></span></div>
+          <div class="row"><span data-i18n="email">Email</span><span><a class="link link--quiet break" href="mailto:designbyjoachim@gmail.com">designbyjoachim@gmail.com</a></span><span><button class="text-btn" type="button" data-copy="designbyjoachim@gmail.com" aria-label="Copy email address" data-i18n-aria="copyEmail"><span aria-live="polite" data-i18n="copy">Copy</span></button></span></div>
           <div class="row"><span>Instagram</span><span><a class="link link--quiet" href="https://www.instagram.com/designbyjoachim/" target="_blank" rel="noopener">@designbyjoachim</a></span><span></span></div>
           <div class="row"><span>X</span><span><a class="link link--quiet" href="https://x.com/designbyjoachim" target="_blank" rel="noopener">@designbyjoachim</a></span><span></span></div>
           <div class="row"><span>Threads</span><span><a class="link link--quiet" href="https://www.threads.net/@designbyjoachim" target="_blank" rel="noopener">@designbyjoachim</a></span><span></span></div>
