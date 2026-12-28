@@ -9,7 +9,7 @@
   {
     slug: 'tremplr',
     name: 'Tremplr',
-    role: 'Founder',
+    role: 'Founder & developer',
     period: '2026 – now',
     summary: 'A mobile app that helps neighbourhood shops manage their shop. The first version is finished and it is now in prelaunch.',
     stack: ['Capacitor', 'Cursor', 'Laravel Forge', 'Vultr', 'Cloudflare'],
