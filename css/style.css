@@ -70,6 +70,9 @@ body {
   overflow-x: hidden;
 }
 
+/* No blue tap flash on mobile browsers */
+html, a, button { -webkit-tap-highlight-color: transparent; }
+
 ::selection { background: var(--fg); color: var(--bg); }
 
 h1, h2, h3 { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 0; }
@@ -696,9 +699,10 @@ footer[id] { scroll-margin-top: 2.5rem; }
   z-index: 50;
   display: flex;
   justify-content: space-between;
-  padding: 20px 16px;
-  color: #fff;
-  mix-blend-mode: difference;
+  padding: 16px 16px;
+  color: var(--fg);
+  background: var(--bg);
+  box-shadow: 0 1px 0 var(--line);
 }
 .top-link {
   display: inline-flex;
@@ -709,7 +713,7 @@ footer[id] { scroll-margin-top: 2.5rem; }
 .top-link:hover { opacity: 0.6; }
 .top-link:active { transform: scale(0.97); }
 .top-link[hidden] { display: none; }
-@media (min-width: 768px) { .topbar { padding: 20px 48px; } }
+@media (min-width: 768px) { .topbar { padding: 16px 48px; } }
 
 .wrap-2 { width: 100%; max-width: 42rem; margin-inline: auto; }
 
