@@ -12,14 +12,15 @@
   // Swap in this project's translated copy, if there is one.
   const localise = (p) => {
     const tr = (p.i18n && p.i18n[L.lang]) || {};
-    const items = tr.items;
+    const text = tr.text;
     return Object.assign({}, p, {
       role: tr.role || p.role,
       summary: tr.summary || p.summary,
       period: String(p.period).replace('now', t('now')),
       sections: (p.sections || []).map((sec, i) => ({
         title: i === 0 ? t('whatIDid') : sec.title,
-        items: i === 0 && items ? items : sec.items
+        text: i === 0 && text ? text : sec.text,
+        items: sec.items
       }))
     });
   };
@@ -54,7 +55,9 @@
   const sections = (p.sections || []).map((s) =>
     '<section class="p-section"><div class="wrap-2">' +
       '<h2 data-reveal style="--y:6px;--blur:0px">' + esc(s.title) + '</h2>' +
-      '<ul data-stagger>' + s.items.map((it) => '<li>' + esc(it) + '</li>').join('') + '</ul>' +
+      (s.text
+        ? '<div class="p-text" data-stagger>' + s.text.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>'
+        : '<ul data-stagger>' + (s.items || []).map((it) => '<li>' + esc(it) + '</li>').join('') + '</ul>') +
     '</div></section>'
   ).join('');
 
